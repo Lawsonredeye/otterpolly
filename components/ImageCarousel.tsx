@@ -63,7 +63,7 @@ export default function ImageCarousel() {
             x: { type: "spring", stiffness: 300, damping: 30 },
             opacity: { duration: 0.2 },
           }}
-          className="absolute h-full w-full"
+          className="h-full w-full"
         >
           <Image
             src={images[imageIndex]}
@@ -74,10 +74,16 @@ export default function ImageCarousel() {
           />
         </motion.div>
       </AnimatePresence>
-      <div className="next" onClick={() => paginate(1)}>
+      <div
+        className="absolute top-1/2 right-4 transform -translate-y-1/2 cursor-pointer bg-black bg-opacity-50 text-white p-2 rounded-full"
+        onClick={() => paginate(1)}
+      >
         {"‣"}
       </div>
-      <div className="prev" onClick={() => paginate(-1)}>
+      <div
+        className="absolute top-1/2 left-4 transform -translate-y-1/2 cursor-pointer bg-black bg-opacity-50 text-white p-2 rounded-full"
+        onClick={() => paginate(-1)}
+      >
         {"‣"}
       </div>
     </div>

@@ -23,7 +23,7 @@ export default function CTASection() {
             <div className="mt-8 flex justify-center">
               <Link
                 href="/auth#signup"
-                className="rounded-md bg-indigo-600 px-8 py-3 text-base font-medium text-white shadow-sm hover:bg-indigo-700"
+                className="rounded-md bg-slido-blue px-8 py-3 text-base font-medium text-black-300 shadow-sm hover:bg-slido-blue/80"
               >
                 Create your free polls now
               </Link>

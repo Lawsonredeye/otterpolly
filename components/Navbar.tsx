@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { Button } from "./ui/button";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="bg-white shadow-md">
+    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-sm shadow-md">
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center py-4">
           <div className="flex items-center">
@@ -14,22 +15,24 @@ export default function Navbar() {
               OtterPolly
             </Link>
           </div>
-          <div className="hidden md:flex items-center space-x-4">
-            <Link href="/" className="text-gray-600 hover:text-gray-800">
+          <div className="hidden md:flex flex-grow justify-center items-center space-x-4">
+            <Link href="/" className="text-gray-600 hover:text-slido-blue">
               Home
             </Link>
-            <Link href="/auth" className="text-gray-600 hover:text-gray-800">
-              Login
-            </Link>
-            <Link href="/auth#signup" className="text-gray-600 hover:text-gray-800">
-              Sign Up
-            </Link>
-            <Link href="/about" className="text-gray-600 hover:text-gray-800">
+            <Link href="/about" className="text-gray-600 hover:text-slido-blue">
               About
             </Link>
-            <Link href="/features" className="text-gray-600 hover:text-gray-800">
+            <Link href="/features" className="text-gray-600 hover:text-slido-blue">
               Features
             </Link>
+          </div>
+          <div className="hidden md:flex items-center space-x-4">
+            <Link href="/auth" className="text-gray-600 hover:text-slido-blue">
+              Login
+            </Link>
+            <Button asChild>
+              <Link href="/auth#signup">Sign Up</Link>
+            </Button>
           </div>
           <div className="md:hidden flex items-center">
             <button onClick={() => setIsOpen(!isOpen)} className="outline-none">
@@ -62,18 +65,6 @@ export default function Navbar() {
               Home
             </Link>
             <Link
-              href="/auth"
-              className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-            >
-              Login
-            </Link>
-            <Link
-              href="/auth#signup"
-              className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
-            >
-              Sign Up
-            </Link>
-            <Link
               href="/about"
               className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
             >
@@ -85,6 +76,18 @@ export default function Navbar() {
             >
               Features
             </Link>
+            <hr className="my-2 border-gray-200" />
+            <Link
+              href="/auth"
+              className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-50"
+            >
+              Login
+            </Link>
+            <div className="px-2 py-2">
+              <Button asChild className="w-full">
+                <Link href="/auth#signup">Sign Up</Link>
+              </Button>
+            </div>
           </div>
         </div>
       )}
